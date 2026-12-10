@@ -56,18 +56,18 @@ class Robot(Node):
         if self.js is None:
             return
         self.cmd.name = self.js.name
+        t = self.now()
         if len(self.js.name) == 2:
-            self.move_rr()
+            self.move_rr(t)
         else:
-            self.move_turret()
+            self.move_turret(t)
         if self.position is None:
             return
         self.cmd.position = [float(v) for v in self.position]
         self.cmd_pub.publish(self.cmd)
 
-    def move_rr(self):
+    def move_rr(self, t):
 
-        t = self.now()
         d1 = 0.2
         d2 = 0.15
 
@@ -75,7 +75,13 @@ class Robot(Node):
         self.position = [cos(t), sin(t)]
 
 
-    def move_turret(self):
+
+
+
+
+
+
+    def move_turret(self, t):
         t = self.now()
 
         d1 = 0.5
