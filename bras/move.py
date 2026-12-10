@@ -31,7 +31,7 @@ class Robot(Node):
         now = rclpy.time.Time()
         if not self.buffer.can_transform('tool0', 'base_link', now):
             return [0,0,0][:len(self.js.name)]
-        p = self.buffer.lookup_transform('tool0', 'base_link', now).transform.translation
+        p = self.buffer.lookup_transform('base_link', 'tool0', now).transform.translation
         return [p.x,p.y,p.z][:len(self.js.name)]
 
     def print(self):
